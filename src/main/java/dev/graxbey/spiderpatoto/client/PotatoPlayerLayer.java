@@ -2,6 +2,7 @@ package dev.graxbey.spiderpatoto.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -9,12 +10,11 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.model.geom.EntityModelSet;
 
 /** Draws the potato prism in the normal player render pipeline. */
 public final class PotatoPlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("spider_patoto", "textures/entity/potato.png");
+            ResourceLocation.fromNamespaceAndPath("spider_patoto", "textures/entity/potato.png");
 
     private final PotatoModel potatoModel;
 
@@ -34,7 +34,7 @@ public final class PotatoPlayerLayer extends RenderLayer<AbstractClientPlayer, P
                 buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
-                1.0F, 1.0F, 1.0F, 1.0F
+                0xFFFFFFFF
         );
     }
 }
