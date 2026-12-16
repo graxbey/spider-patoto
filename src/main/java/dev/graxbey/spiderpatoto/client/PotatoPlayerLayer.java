@@ -1,31 +1,40 @@
 package dev.graxbey.spiderpatoto.client;
 
-import net.minecraft.client.model.player.PlayerModel;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.layers.RenderLayerParent;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.resources.Identifier;
-import net.minecraft.client.model.geom.EntityModelSet;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.model.geom.EntityModelSet;
 
-/**
- * Renders the potato body in the normal player render pipeline.
- */
-public final class PotatoPlayerLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
-    private static final Identifier TEXTURE =
-            Identifier.fromNamespaceAndPath("spider_patoto", "textures/entity/potato.png");
+/** Draws the potato prism in the normal player render pipeline. */
+public final class PotatoPlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation("spider_patoto", "textures/entity/potato.png");
 
     private final PotatoModel potatoModel;
 
-    public PotatoPlayerLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityModelSet models) {
+    public PotatoPlayerLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent,
+                             EntityModelSet models) {
         super(parent);
         this.potatoModel = new PotatoModel(models.bakeLayer(PotatoModel.LAYER_LOCATION));
     }
 
     @Override
-    public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords,
-                       AvatarRenderState state, float yRot, float xRot) {
-        renderColoredCutoutModel(potatoModel, TEXTURE, poseStack, collector, lightCoords, state, -1, 0);
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
+                       AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
+                       float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+        potatoModel.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        potatoModel.renderToBuffer(
+                poseStack,
+                buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),
+                packedLight,
+                OverlayTexture.NO_OVERLAY,
+                1.0F, 1.0F, 1.0F, 1.0F
+        );
     }
 }
