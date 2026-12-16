@@ -1,38 +1,45 @@
 package dev.graxbey.spiderpatoto;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Main entry point for Spider Patoto.
+ * Spider Patoto entry point.
  *
- * Stage 1 prototype: applies a reduced scale to every player.
- * The potato appearance, camera tuning and custom movement are separate
- * follow-up tasks and are not implemented by this prototype yet.
+ * Stage 1 foundation: shrink players through Minecraft's SCALE attribute.
+ * Vanilla derives the entity dimensions and eye height from this attribute,
+ * so the collision box and camera height follow the smaller body.
  */
-public final class SpiderPatoto implements ModInitializer {
+@Mod(SpiderPatoto.MOD_ID)
+public final class SpiderPatoto {
     public static final String MOD_ID = "spider_patoto";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    private static final double POTATO_SCALE = 0.35D;
+    public static final double POTATO_SCALE = 0.35D;
 
-    @Override
-    public void onInitialize() {
-        LOGGER.info("Spider Patoto is waking up...");
+    public SpiderPatoto() {
+        MinecraftForge.EVENT_BUS.register(this);
+        LOGGER.info("Spider Patoto loaded: potato scale is {}", POTATO_SCALE);
+    }
 
-        ServerTickEvents.END_SERVER_TICK.register(server -> {
-            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                AttributeInstance scale = player.getAttribute(Attributes.SCALE);
+    @SubscribeEvent
+    public void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) {
+            return;
+        }
 
-                if (scale != null && Math.abs(scale.getBaseValue() - POTATO_SCALE) > 0.0001D) {
-                    scale.setBaseValue(POTATO_SCALE);
-                }
+        if (event.getEntity() instanceof Player player) {
+            AttributeInstance scale = player.getAttribute(Attributes.SCALE);
+            if (scale != null && Math.abs(scale.getBaseValue() - POTATO_SCALE) > 0.0001D) {
+                scale.setBaseValue(POTATO_SCALE);
             }
-        });
+        }
     }
 }
