@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayerParent;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.entity.model.EntityModelSet;
+import net.minecraft.client.model.geom.EntityModelSet;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 /**
