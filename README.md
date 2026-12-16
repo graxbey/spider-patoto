@@ -1,24 +1,27 @@
 # Spider Patoto 🥔🕷️
 
-A Minecraft Java mod where the player starts as a tiny potato and gains wall-crawling and web-swinging abilities.
+A Minecraft Java mod where the player becomes a tiny potato, then learns to crawl on walls and swing with webs.
 
-## Target
-- Minecraft Java Edition: **26.4**
-- Mod loader: **Fabric**
+## Target platform
+
+- Minecraft Java Edition: **26.1.2**
+- Mod loader: **Minecraft Forge 64.1.7**
 - Java: **25**
-- Fabric Loader: **0.20.1**
-- Fabric API: **0.169.4+26.4**
-- Fabric Loom: **1.19**
-- Gradle: **9.8**
+- ForgeGradle: **7.0.42**
 
-The project targets the latest stable Java Edition release available when this project was started. Fabric's 26.4 developer notes specify Loom 1.19 and Gradle 9.8. See https://www.fabricmc.net/2026/12/08/264.html.
+## Stage 1 — Tiny potato body
+
+Implemented:
+- Applies Minecraft's built-in **Scale** attribute to players at **0.35x** when they enter a world.
+- Uses the vanilla scaled entity dimensions, so the collision box and eye/camera height follow the smaller size.
+- Applies on the logical server, so multiplayer players receive the same scale.
+
+Not implemented yet:
+- Potato appearance / custom player model or skin.
+- Fine camera tuning beyond vanilla scale-derived eye height.
+- A dedicated movement or ability system.
 
 ## Roadmap
-
-### Stage 1 — Potato body
-- Shrink the player.
-- Match the player's collision dimensions and camera/eye height to the smaller body.
-- Replace the visible player appearance with a potato skin/model.
 
 ### Stage 2 — Wall and ceiling crawling
 - Detect climbable surfaces.
@@ -30,15 +33,14 @@ The project targets the latest stable Java Edition release available when this p
 - Attach the web to the hit point.
 - Pull/swing the player using a configurable grapple mechanic.
 
-## Development status
-
-This is the initial project scaffold. Stage 1 currently contains an experimental server-side player scale hook; the potato model/skin, camera tuning, crawling, and web mechanics are not implemented yet. Each feature must be tested in a real 26.4 Fabric client and server before being called complete.
-
 ## Build
-Use JDK 25 and Gradle 9.8. From the project directory run:
+
+Install **JDK 25**. From the project directory, run:
 
 ```bash
 gradle build
 ```
 
 The mod jar will be generated in `build/libs/`.
+
+The project has been configured for Forge 64.1.7; it still needs a real Gradle build and in-game test before the prototype can be considered verified.
