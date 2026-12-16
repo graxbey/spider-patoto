@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'net.minecraftforge.gradle' version '7.0.42'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
 group = mod_group_id
@@ -12,7 +12,7 @@ base {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -21,33 +21,26 @@ minecraft {
 
     runs {
         configureEach {
-            workingDir = project.file('run')
-            systemProperties.put('forge.logging.markers', 'REGISTRIES')
-            systemProperties.put('forge.logging.console.level', 'info')
-
+            workingDirectory = project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
             mods {
                 "${mod_id}" {
                     source sourceSets.main
                 }
             }
         }
-
         client {}
-        server {
-            args '--nogui'
-        }
+        server { args '--nogui' }
     }
 }
 
 repositories {
-    maven { url = 'https://libraries.minecraft.net/' }
-    maven { url = uri("$projectDir/.gradle/mavenizer/repo") }
-    maven { url = 'https://maven.minecraftforge.net/' }
     mavenCentral()
 }
 
 dependencies {
-    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
 processResources {
