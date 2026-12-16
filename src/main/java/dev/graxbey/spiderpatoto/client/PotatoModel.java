@@ -24,8 +24,8 @@ public final class PotatoModel extends EntityModel<EntityRenderState> {
     public static final int TEXTURE_HEIGHT = 64;
 
     public static final int WIDTH_PIXELS = 2;
-    public static final int DEPTH_PIXELS = 2;
-    public static final int HEIGHT_PIXELS = 3;
+    public static final int DEPTH_PIXELS = 3;
+    public static final int HEIGHT_PIXELS = 2;
     public static final float BLOCK_UNITS_PER_PIXEL = 1.0F / 16.0F;
 
     public static final ModelLayerLocation LAYER_LOCATION =
@@ -38,7 +38,7 @@ public final class PotatoModel extends EntityModel<EntityRenderState> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
 
-        // Centered on X/Z; extends three pixels upward from the model origin.
+        // Centered on X/Z; extends two pixels upward from the model origin.
         mesh.getRoot().addOrReplaceChild(
                 "body",
                 CubeListBuilder.create()
