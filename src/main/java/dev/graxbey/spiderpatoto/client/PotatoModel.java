@@ -14,14 +14,14 @@ import net.minecraft.resources.Identifier;
  *
  * The body is intentionally one cuboid: 2 skin pixels wide, 2 deep and
  * 3 high. Minecraft's model unit is 1/16 of a block, matching one texel
- * on the standard 64x64 player skin.
+ * on the vanilla potato item palette, kept on a 16x16 pixel atlas.
  *
  * This class defines the mesh only; attaching it to the player renderer is
  * a separate client-rendering step.
  */
 public final class PotatoModel extends EntityModel<EntityRenderState> {
-    public static final int TEXTURE_WIDTH = 64;
-    public static final int TEXTURE_HEIGHT = 64;
+    public static final int TEXTURE_WIDTH = 16;
+    public static final int TEXTURE_HEIGHT = 16;
 
     public static final int WIDTH_PIXELS = 2;
     public static final int DEPTH_PIXELS = 3;
