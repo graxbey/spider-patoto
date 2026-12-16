@@ -37,7 +37,7 @@ Still to implement:
 
 ## Build
 
-Install **JDK 25** and Gradle **9.8**. From the project directory, run:
+Install **JDK 25** and Gradle **9.9.3**. From the project directory, run:
 
 ```bash
 gradle --no-daemon build
