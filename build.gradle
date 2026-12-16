@@ -39,6 +39,12 @@ minecraft {
     }
 }
 
+repositories {
+    maven { url = uri("$projectDir/.gradle/mavenizer/repo") }
+    maven { url = 'https://maven.minecraftforge.net/' }
+    mavenCentral()
+}
+
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
 }
