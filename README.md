@@ -9,17 +9,19 @@ A Minecraft Java mod where the player becomes a tiny potato, then learns to craw
 - Java: **25**
 - ForgeGradle: **7.0.42**
 
+## Current implementation
+
+- The mod entry point is registered with Forge.
+- On the logical server, players receive the vanilla Scale attribute set to **0.35x** when they join a level.
+- Vanilla entity dimensions and eye height are expected to follow the scale attribute; this still needs an in-game check on the target version.
+
 ## Stage 1 — Tiny potato body
 
-Implemented:
-- Applies Minecraft's built-in **Scale** attribute to players at **0.35x** when they enter a world.
-- Uses the vanilla scaled entity dimensions, so the collision box and eye/camera height follow the smaller size.
-- Applies on the logical server, so multiplayer players receive the same scale.
-
-Not implemented yet:
-- Potato appearance / custom player model or skin.
-- Fine camera tuning beyond vanilla scale-derived eye height.
-- A dedicated movement or ability system.
+Still to implement:
+- Replace the player appearance with a potato-shaped custom model for first- and third-person views.
+- Add the potato texture and simple idle/walk animations.
+- Check held items, armor, shadows, camera and hitbox at the reduced scale.
+- Test respawn, dimension changes and multiplayer synchronization.
 
 ## Roadmap
 
@@ -35,12 +37,12 @@ Not implemented yet:
 
 ## Build
 
-Install **JDK 25**. From the project directory, run:
+Install **JDK 25** and Gradle **9.8**. From the project directory, run:
 
 ```bash
-gradle build
+gradle --no-daemon build
 ```
 
-The mod jar will be generated in `build/libs/`.
+The mod jar should be generated in `build/libs/`.
 
-The project has been configured for Forge 64.1.7; it still needs a real Gradle build and in-game test before the prototype can be considered verified.
+A GitHub Actions workflow now attempts this build on pushes and pull requests. The project is not considered verified until that workflow passes and the mod is tested in-game.
