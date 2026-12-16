@@ -21,7 +21,7 @@ minecraft {
 
     runs {
         configureEach {
-            workingDir project.file('run')
+            workingDir = project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
 
