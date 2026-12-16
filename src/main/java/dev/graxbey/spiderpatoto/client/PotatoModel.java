@@ -6,7 +6,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -19,7 +19,7 @@ import net.minecraft.resources.Identifier;
  * This class defines the mesh only; attaching it to the player renderer is
  * a separate client-rendering step.
  */
-public final class PotatoModel extends EntityModel<EntityRenderState> {
+public final class PotatoModel extends EntityModel<AvatarRenderState> {
     public static final int TEXTURE_WIDTH = 16;
     public static final int TEXTURE_HEIGHT = 16;
 
@@ -58,7 +58,7 @@ public final class PotatoModel extends EntityModel<EntityRenderState> {
     }
 
     @Override
-    public void setupAnim(EntityRenderState state) {
+    public void setupAnim(AvatarRenderState state) {
         // The first version is deliberately static: no limbs or animation.
     }
 }
