@@ -18,8 +18,10 @@ A Minecraft Java mod where the player becomes a tiny potato, then learns to craw
 ## Stage 1 — Tiny potato body
 
 Still to implement:
-- Replace the player appearance with a potato-shaped custom model for first- and third-person views.
-- Add the potato texture and simple idle/walk animations.
+- Added the first body mesh: a plain **2 × 3 × 2 pixel cuboid** (width × depth × height), with no eyes or facial features.
+- Added a 16 × 16 pixel potato-colored texture using a warm vanilla-potato palette. The mesh and texture are assets only; the player renderer is not yet switched to them.
+- Connect the potato mesh and texture to the player renderer in first- and third-person views.
+- Add simple idle/walk animations.
 - Check held items, armor, shadows, camera and hitbox at the reduced scale.
 - Test respawn, dimension changes and multiplayer synchronization.
 
